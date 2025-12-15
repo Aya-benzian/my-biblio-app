@@ -33,8 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nom = '';
 
             $stmt = $pdo->prepare(
-                "INSERT INTO utilisateurs (username, prenom, nom, email, password, verification_code) 
-                 VALUES (:username, :prenom, :nom, :email, :password, :verification_code)"
+                "INSERT INTO utilisateurs (username, prenom, nom, email, password, verification_code, role) 
+                 VALUES (:username, :prenom, :nom, :email, :password, :verification_code, :role)"
             );
             $stmt->execute([
                 'username' => $username,
@@ -42,7 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'nom' => $nom,
                 'email' => $email,
                 'password' => $password_hash,
-                'verification_code' => $verification_code
+                'verification_code' => $verification_code,
+                'role' => 'user'
             ]);
 
             if (sendVerificationEmail($email, $username, $verification_code)) {

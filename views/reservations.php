@@ -1,27 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 
 <head>
+    <meta charset="UTF-8">
     <title>Gestion des réservations</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav class="navbar">
-    <a href="index.php?page=home" class="nav-brand">BiblioApp</a>
-    <ul class="nav-links">
-        <li><a href="index.php?page=home">Accueil</a></li>
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <li><a href="index.php?page=livres">Livres</a></li>
-            <li><a href="index.php?page=utilisateurs">Utilisateurs</a></li>
-            <li><a href="index.php?page=prets">Prêts</a></li>
-            <li><a href="index.php?page=reservations">Réservations</a></li>
-            <li><a href="index.php?page=signout">Sign Out</a></li>
-        <?php else: ?>
-            <li><a href="index.php?page=signin">Sign In</a></li>
-            <li><a href="index.php?page=signup">Sign Up</a></li>
-        <?php endif; ?>
-    </ul>
-</nav>
+<?php include __DIR__ . '/partials/navbar.php'; ?>
 <div class="container">
     <main>
         <section>
@@ -38,14 +24,14 @@
                 <tbody>
                     <?php foreach ($reservations as $reservation) : ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($reservation['titre']); ?></td>
-                            <td><?php echo htmlspecialchars($reservation['prenom'] . ' ' . $reservation['nom']); ?></td>
-                            <td><?php echo htmlspecialchars($reservation['date_reservation']); ?></td>
+                            <td><?php echo htmlspecialchars($reservation['titre'], ENT_QUOTES, 'UTF-8'); ?></td>
+                            <td><?php echo htmlspecialchars($reservation['prenom'] . ' ' . $reservation['nom'], ENT_QUOTES, 'UTF-8'); ?></td>
+                            <td><?php echo htmlspecialchars($reservation['date_reservation'], ENT_QUOTES, 'UTF-8'); ?></td>
                             <td>
                                 <form action="index.php?page=reservations" method="post" style="display:inline;">
                                     <input type="hidden" name="action" value="annuler">
-                                    <input type="hidden" name="id_user" value="<?php echo htmlspecialchars($reservation['id_user']); ?>">
-                                    <input type="hidden" name="id_livre" value="<?php echo htmlspecialchars($reservation['id_livre']); ?>">
+                                    <input type="hidden" name="id_user" value="<?php echo htmlspecialchars($reservation['id_user'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <input type="hidden" name="id_livre" value="<?php echo htmlspecialchars($reservation['id_livre'], ENT_QUOTES, 'UTF-8'); ?>">
                                     <button type="submit">Annuler la réservation</button>
                                 </form>
                             </td>
@@ -62,8 +48,8 @@
                     <option value="">Sélectionnez un livre</option>
                     <?php foreach ($livres as $livre) : ?>
                         <?php if ($livre['statut'] == 'disponible') : ?>
-                            <option value="<?php echo htmlspecialchars($livre['id']); ?>">
-                                <?php echo htmlspecialchars($livre['titre']); ?>
+                            <option value="<?php echo htmlspecialchars($livre['id'], ENT_QUOTES, 'UTF-8'); ?>">
+                                <?php echo htmlspecialchars($livre['titre'], ENT_QUOTES, 'UTF-8'); ?>
                             </option>
                         <?php endif; ?>
                     <?php endforeach; ?>
@@ -71,8 +57,8 @@
                 <select name="id_user" required>
                     <option value="">Sélectionnez un utilisateur</option>
                     <?php foreach ($utilisateurs as $utilisateur) : ?>
-                        <option value="<?php echo htmlspecialchars($utilisateur['id']); ?>">
-                            <?php echo htmlspecialchars($utilisateur['prenom'] . ' ' . $utilisateur['nom']); ?>
+                        <option value="<?php echo htmlspecialchars($utilisateur['id'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <?php echo htmlspecialchars($utilisateur['prenom'] . ' ' . $utilisateur['nom'], ENT_QUOTES, 'UTF-8'); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>

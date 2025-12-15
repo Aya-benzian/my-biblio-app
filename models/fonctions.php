@@ -96,7 +96,7 @@ function checkAuth()
         session_start();
     }
     if (!isset($_SESSION['user_id'])) {
-        header("Location: signin.php");
+        header("Location: index.php?page=signin");
         exit();
     }
 }
@@ -265,9 +265,9 @@ function annulerReservation($pdo, $idU, $idL)
     }
 }
 
-function getReservationsDetails($pdo)
+function getReservationsDetails($pdo, $userId = null)
 {
-    $stmt = $pdo->query("SELECT
+    $sql = "SELECT
                 l.titre,
                 l.id as id_livre,
                 u.prenom,
@@ -276,8 +276,19 @@ function getReservationsDetails($pdo)
                 r.date_reservation
             FROM reservations r
             JOIN livres l ON r.livre_id = l.id
-            JOIN utilisateurs u ON r.utilisateur_id = u.id
-            ORDER BY u.nom, u.prenom, l.titre");
+            JOIN utilisateurs u ON r.utilisateur_id = u.id";
+    
+    $params = [];
+    if ($userId !== null) {
+        $sql .= " WHERE r.utilisateur_id = :user_id";
+        $params['user_id'] = $userId;
+    }
+
+    $sql .= " ORDER BY u.nom, u.prenom, l.titre";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
@@ -302,9 +313,9 @@ function retournerLivre($pdo, $idU, $idL)
     }
 }
 
-function getEmpruntsDetails($pdo)
+function getEmpruntsDetails($pdo, $userId = null)
 {
-    $stmt = $pdo->query("SELECT
+    $sql = "SELECT
                 l.titre,
                 l.id as id_livre,
                 u.prenom,
@@ -313,17 +324,24 @@ function getEmpruntsDetails($pdo)
                 e.date_emprunt
             FROM emprunts e
             JOIN livres l ON e.livre_id = l.id
-            JOIN utilisateurs u ON e.utilisateur_id = u.id
-            ORDER BY u.nom, u.prenom, l.titre");
+            JOIN utilisateurs u ON e.utilisateur_id = u.id";
+
+    $params = [];
+    if ($userId !== null) {
+        $sql .= " WHERE e.utilisateur_id = :user_id";
+        $params['user_id'] = $userId;
+    }
+
+    $sql .= " ORDER BY u.nom, u.prenom, l.titre";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function handleError($errorMessage, $logMessage = '')
 {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-
     // Log the detailed error message for the developer
     if (!empty($logMessage)) {
         error_log($logMessage);
@@ -331,6 +349,16 @@ function handleError($errorMessage, $logMessage = '')
         error_log($errorMessage);
     }
 
+    // Prevent redirect loops
+    if (isset($_GET['page']) && $_GET['page'] === 'home') {
+        // If we are already on the home page, just die with an error
+        die("A critical error occurred. Please check the logs. Error: " . htmlspecialchars($errorMessage));
+    }
+
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    
     // Store a user-friendly error message in the session
     $_SESSION['error_message'] = $errorMessage;
 

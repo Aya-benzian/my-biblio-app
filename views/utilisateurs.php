@@ -6,27 +6,12 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav class="navbar">
-    <a href="index.php?page=home" class="nav-brand">BiblioApp</a>
-    <ul class="nav-links">
-        <li><a href="index.php?page=home">Accueil</a></li>
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <li><a href="index.php?page=livres">Livres</a></li>
-            <li><a href="index.php?page=utilisateurs">Utilisateurs</a></li>
-            <li><a href="index.php?page=prets">Prêts</a></li>
-            <li><a href="index.php?page=reservations">Réservations</a></li>
-            <li><a href="index.php?page=signout">Sign Out</a></li>
-        <?php else: ?>
-            <li><a href="index.php?page=signin">Sign In</a></li>
-            <li><a href="index.php?page=signup">Sign Up</a></li>
-        <?php endif; ?>
-    </ul>
-</nav>
+<?php include __DIR__ . '/partials/navbar.php'; ?>
 <div class="container">
 <h1>Gestion des Utilisateurs</h1>
 
 <?php if ($message != '') {
-    echo '<p><strong>'.htmlspecialchars($message).'</strong></p>';
+    echo '<p><strong>'.htmlspecialchars($message, ENT_QUOTES, 'UTF-8').'</strong></p>';
 } ?>
 
 <h2>Ajouter un utilisateur</h2>
@@ -42,17 +27,17 @@
     <tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Email</th><th>Livres empruntés</th><th>Livres réservés</th><th>Action</th></tr>
     <?php foreach ($utilisateurs as $u): ?>
     <tr>
-        <td><?php echo htmlspecialchars($u['id']); ?></td>
-        <td><?php echo htmlspecialchars($u['nom']); ?></td>
-        <td><?php echo htmlspecialchars($u['prenom']); ?></td>
-        <td><?php echo htmlspecialchars($u['email']); ?></td>
-        <td><?php echo htmlspecialchars($u['livres_empruntes']); ?></td>
-        <td><?php echo htmlspecialchars($u['livres_reserves']); ?></td>
+        <td><?php echo htmlspecialchars($u['id'], ENT_QUOTES, 'UTF-8'); ?></td>
+        <td><?php echo htmlspecialchars($u['nom'], ENT_QUOTES, 'UTF-8'); ?></td>
+        <td><?php echo htmlspecialchars($u['prenom'], ENT_QUOTES, 'UTF-8'); ?></td>
+        <td><?php echo htmlspecialchars($u['email'], ENT_QUOTES, 'UTF-8'); ?></td>
+        <td><?php echo htmlspecialchars($u['livres_empruntes'], ENT_QUOTES, 'UTF-8'); ?></td>
+        <td><?php echo htmlspecialchars($u['livres_reserves'], ENT_QUOTES, 'UTF-8'); ?></td>
         <td>
             <?php if ($u['livres_empruntes'] == 0 && $u['livres_reserves'] == 0): ?>
             <form method="POST" action="index.php?page=utilisateurs" style="display:inline;">
                 <input type="hidden" name="supprimer_user" value="1">
-                <input type="hidden" name="id" value="<?php echo $u['id']; ?>">
+                <input type="hidden" name="id" value="<?php echo htmlspecialchars($u['id'], ENT_QUOTES, 'UTF-8'); ?>">
                 <button type="submit">Supprimer</button>
             </form>
             <?php endif; ?>

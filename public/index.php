@@ -11,7 +11,7 @@ require_once 'models/fonctions.php';
 
 $page = $_GET['page'] ?? 'home';
 
-$allowed_pages = ['home', 'livres', 'utilisateurs', 'prets', 'reservations', 'signin', 'signup', 'verify', 'signout'];
+$allowed_pages = ['admin', 'home', 'livres', 'my_loans', 'my_reservations', 'prets', 'reservations', 'signin', 'signout', 'signup', 'utilisateurs', 'verify'];
 
 if (in_array($page, $allowed_pages)) {
     $controller_path = "controllers/{$page}_controller.php";

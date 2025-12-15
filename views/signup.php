@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
+    <meta charset="UTF-8">
     <title>Sign Up</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -8,28 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.php?page=home" class="nav-brand">BiblioApp</a>
-        <ul class="nav-links">
-            <li><a href="index.php?page=home">Accueil</a></li>
-            <?php if (isset($_SESSION['user_id'])): ?>
-                <li><a href="index.php?page=livres">Livres</a></li>
-                <li><a href="index.php?page=utilisateurs">Utilisateurs</a></li>
-                <li><a href="index.php?page=prets">Prêts</a></li>
-                <li><a href="index.php?page=reservations">Réservations</a></li>
-                <li><a href="index.php?page=signout">Sign Out</a></li>
-            <?php else: ?>
-                <li><a href="index.php?page=signin">Sign In</a></li>
-                <li><a href="index.php?page=signup">Sign Up</a></li>
-            <?php endif; ?>
-        </ul>
-    </nav>
+    <?php include __DIR__ . '/partials/navbar.php'; ?>
     <div class="auth-container">
         <div class="form-card">
             <h1>Create Account</h1>
 
             <?php if (isset($error)): ?>
-                <div class="error"><?php echo htmlspecialchars($error); ?></div>
+                <div class="error"><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
             <?php endif; ?>
 
             <form method="post" action="index.php?page=signup">

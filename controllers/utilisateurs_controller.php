@@ -2,6 +2,11 @@
 
 checkAuth(); // Ensure user is logged in
 
+if ($_SESSION['role'] !== 'admin') {
+    header('Location: index.php?page=home');
+    exit();
+}
+
 $message = $_SESSION['message'] ?? '';
 unset($_SESSION['message']); // Clear message after displaying
 

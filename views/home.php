@@ -6,26 +6,11 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav class="navbar">
-    <a href="index.php?page=home" class="nav-brand">BiblioApp</a>
-    <ul class="nav-links">
-        <li><a href="index.php?page=home">Accueil</a></li>
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <li><a href="index.php?page=livres">Livres</a></li>
-            <li><a href="index.php?page=utilisateurs">Utilisateurs</a></li>
-            <li><a href="index.php?page=prets">Prêts</a></li>
-            <li><a href="index.php?page=reservations">Réservations</a></li>
-            <li><a href="index.php?page=signout">Sign Out</a></li>
-        <?php else: ?>
-            <li><a href="index.php?page=signin">Sign In</a></li>
-            <li><a href="index.php?page=signup">Sign Up</a></li>
-        <?php endif; ?>
-    </ul>
-</nav>
+<?php include __DIR__ . '/partials/navbar.php'; ?>
 <div class="container">
 <?php
 if (isset($_SESSION['error_message'])) {
-    echo '<div class="error-message">' . htmlspecialchars($_SESSION['error_message']) . '</div>';
+    echo '<div class="error-message">' . htmlspecialchars($_SESSION['error_message'], ENT_QUOTES, 'UTF-8') . '</div>';
     unset($_SESSION['error_message']); // Clear the message after displaying it
 }
 ?>
